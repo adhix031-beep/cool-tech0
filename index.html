@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Tech Thrissur - AC, Fridge & Washing Machine Repair</title>
+    <meta name="description" content="Cool Tech in Mapranam, Thrissur - AC, Fridge & Washing Machine Repair and Second-Hand Store. Call 9745112611.">
+    
+    <!-- PASTE GOOGLE VERIFICATION TAG BELOW -->
+    
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: #f4f7f9; color: #333; line-height: 1.6; }
+        header { background: #0052d4; color: #fff; text-align: center; padding: 2rem 1rem; }
+        header h1 { font-size: 2.4rem; margin-bottom: 0.3rem; }
+        .top-links { margin-top: 0.8rem; }
+        .top-links a { color: #fff; background: rgba(0,0,0,0.25); padding: 6px 14px; border-radius: 20px; text-decoration: none; display: inline-block; margin: 4px; font-weight: bold; }
+        nav { background: #003c9e; text-align: center; padding: 0.8rem; position: sticky; top: 0; z-index: 99; }
+        nav a { color: #fff; text-decoration: none; margin: 0 12px; font-weight: bold; }
+        .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+        .card { background: #fff; padding: 1.8rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 1.8rem; scroll-margin-top: 55px; }
+        h2 { color: #0052d4; margin-bottom: 1rem; border-bottom: 2px solid #e1e8f0; padding-bottom: 0.4rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.3rem; }
+        input, select { width: 100%; padding: 0.7rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+        .gps-btn { background: #ff9800; color: #fff; border: none; padding: 0.65rem 1.1rem; font-size: 0.95rem; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 0.5rem; }
+        #gpsStatus { margin-top: 0.5rem; font-weight: bold; font-size: 0.9rem; }
+        #customerMapPreview { display: none; margin-top: 0.8rem; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
+        .submit-btn { background: #0052d4; color: #fff; border: none; padding: 0.9rem; font-size: 1.1rem; font-weight: bold; border-radius: 6px; cursor: pointer; width: 100%; margin-top: 0.5rem; }
+        #thankYouMessage { display: none; background: #d4edda; color: #155724; padding: 1.5rem; border-radius: 8px; text-align: center; margin-top: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+        .item { border: 1px solid #e1e8f0; border-radius: 8px; padding: 1.2rem; background: #fafcff; }
+        .price { font-size: 1.2rem; font-weight: bold; color: #28a745; margin: 0.5rem 0; }
+        .buy-btn { background: #28a745; color: #fff; border: none; padding: 0.6rem; border-radius: 6px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 0.5rem; }
+        .btn-call, .btn-wa { display: inline-block; padding: 0.7rem 1.1rem; border-radius: 6px; color: #fff; text-decoration: none; font-weight: bold; margin: 0.4rem 0.4rem 0 0; }
+        .btn-call { background: #0052d4; }
+        .btn-wa { background: #25D366; }
+        footer { text-align: center; padding: 1.5rem; background: #222; color: #ccc; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cool Tech</h1>
+    <p>AC, Fridge & Washing Machine Repair | Second-Hand Store</p>
+    <div class="top-links">
+        <a href="tel:+919745112611">Call: 9745112611</a>
+        <a href="https://wa.me">WhatsApp Us</a>
+    </div>
+</header>
+
+<nav>
+    <a href="#repair">Book Repair</a>
+    <a href="#marketplace">Second-Hand Store</a>
+    <a href="#contact">Store Contact & Map</a>
+</nav>
+
+<div class="container">
+
+    <section id="repair" class="card">
+        <h2>Book an Appliance Repair</h2>
+        <form id="repairForm">
+            <div class="form-group">
+                <label for="customerName">Your Name</label>
+                <input type="text" id="customerName" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="customerPhone">Your Phone Number</label>
+                <input type="tel" id="customerPhone" placeholder="Enter your mobile number" required>
+            </div>
+            <div class="form-group">
+                <label for="location">Your Place / Address</label>
+                <input type="text" id="location" placeholder="House name, area, or landmark" required>
+                <button type="button" class="gps-btn" id="gpsBtn">Tag My Current GPS Location</button>
+                <div id="gpsStatus"></div>
+                <input type="hidden" id="gpsLink" value="">
+                <div id="customerMapPreview">
+                    <iframe id="customerMapFrame" width="100%" height="200" style="border:0;"></iframe>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="device">Device for Repair</label>
+                <select id="device" required>
+                    <option value="">-- Select Appliance --</option>
+                    <option value="Air Conditioner (AC)">Air Conditioner (AC)</option>
+                    <option value="Refrigerator (Fridge)">Refrigerator (Fridge)</option>
+                    <option value="Washing Machine">Washing Machine</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="brand">Appliance Brand</label>
+                <input type="text" id="brand" placeholder="e.g. LG, Samsung, Voltas, Whirlpool" required>
+            </div>
+            <button type="submit" class="submit-btn">Submit Repair Request via WhatsApp</button>
+        </form>
+
+        <div id="thankYouMessage">
+            <strong>Thank You!</strong> Your booking is ready. Please tap <strong>Send</strong> in WhatsApp, or call <strong>9745112611</strong>.
+        </div>
+    </section>
+
+    <section id="marketplace" class="card">
+        <h2>Second-Hand Appliance Store</h2>
+        <div class="grid">
+            <div class="item">
+                <h3>LG 1.5 Ton Split AC</h3>
+                <p>5-Star Inverter, copper condenser, serviced.</p>
+                <div class="price">Rs. 18,500</div>
+                <button type="button" class="buy-btn" onclick="buyItem('LG 1.5 Ton Split AC')">Inquire to Buy</button>
+            </div>
+            <div class="item">
+                <h3>Samsung 253L Double Door Fridge</h3>
+                <p>Frost-free, digital inverter, clean condition.</p>
+                <div class="price">Rs. 12,000</div>
+                <button type="button" class="buy-btn" onclick="buyItem('Samsung 253L Double Door Fridge')">Inquire to Buy</button>
+            </div>
+            <div class="item">
+                <h3>Whirlpool 7kg Front Load Washing Machine</h3>
+                <p>Fully automatic, built-in heater, tested.</p>
+                <div class="price">Rs. 10,500</div>
+                <button type="button" class="buy-btn" onclick="buyItem('Whirlpool 7kg Front Load Washing Machine')">Inquire to Buy</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="card">
+        <h2>Store Contact & Location</h2>
+        <p><strong>Store:</strong> Cool Tech</p>
+        <p><strong>Address:</strong> Nadikkara Road, Mapranam, Thrissur, Kerala</p>
+        <p><strong>Phone / WhatsApp:</strong> 9745112611</p>
+        <p style="margin-bottom:1rem;">
+            <a href="tel:+919745112611" class="btn-call">Call 9745112611</a>
+            <a href="https://wa.me" class="btn-wa">Chat on WhatsApp</a>
+        </p>
+        <iframe src="https://google.com" width="100%" height="250" style="border:1px solid #ccc; border-radius:8px;"></iframe>
+    </section>
+
+</div>
+
+<footer>
+    <p>Cool Tech - Nadikkara Road, Mapranam, Thrissur | Phone: 9745112611</p>
+</footer>
+
+<script>
+document.getElementById("gpsBtn").onclick = function() {
+    var status = document.getElementById("gpsStatus");
+    if (!navigator.geolocation) {
+        status.style.color = "red";
+        status.innerHTML = "GPS not supported on this browser. Please type your address above.";
+        return;
+    }
+    status.style.color = "#0052d4";
+    status.innerHTML = "Getting your GPS location... Please click Allow if asked.";
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            var lat = pos.coords.latitude;
+            var lng = pos.coords.longitude;
+            var mapUrl = "https://google.com" + lat + "," + lng;
+            document.getElementById("gpsLink").value = mapUrl;
+            status.style.color = "green";
+            status.innerHTML = "GPS Location Tagged!";
+            document.getElementById("customerMapFrame").src = "https://google.com" + lat + "," + lng + "&z=16&output=embed";
+            document.getElementById("customerMapPreview").style.display = "block";
+        },
+        function() {
+            status.style.color = "red";
+            status.innerHTML = "Location blocked or GPS is OFF. Note: GPS only works after uploading to GitHub (https), not from a local Windows folder.";
+        }
+    );
+};
+
+document.getElementById("repairForm").onsubmit = function(e) {
+    e.preventDefault();
+    var name = document.getElementById("customerName").value;
+    var phone = document.getElementById("customerPhone").value;
+    var addr = document.getElementById("location").value;
+    var gps = document.getElementById("gpsLink").value;
+    var dev = document.getElementById("device").value;
+    var brand = document.getElementById("brand").value;
+
+    var msg = "New Repair Booking - Cool Tech\n" +
+              "Name: " + name + "\n" +
